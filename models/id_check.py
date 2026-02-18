@@ -25,8 +25,6 @@ class IDCheck(models.Model):
 
     def get_details(self):
         for rec in self:
-            if rec.status == 'done':
-                return
             rec._valid_id()
             n_id = rec.national_id
 

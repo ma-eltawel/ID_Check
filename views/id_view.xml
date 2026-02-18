@@ -22,13 +22,13 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="get_details" type="object" class="btn-primary" string="Get Details"/>
+                    <button name="get_details" type="object" class="btn-primary" string="Get Details" invisible="status == 'done'"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="national_id"/>
+                        <field name="name" readonly="status == 'done'"/>
+                        <field name="national_id" readonly="status == 'done'"/>
                         <field name="active" invisible="1"/>
                     </group>
                     <group>
