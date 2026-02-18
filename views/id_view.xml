@@ -1,0 +1,62 @@
+<odoo>
+    <record id="id_view_list" model="ir.ui.view">
+        <field name="name">id list</field>
+        <field name="model">id.check</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="national_id"/>
+                <field name="age"/>
+                <field name="birthday_date"/>
+                <field name="country"/>
+                <field name="state"/>
+                <field name="gender"/>
+                <field name="birthday_place"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="id_view_form" model="ir.ui.view">
+        <field name="name">id form</field>
+        <field name="model">id.check</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="get_details" type="object" class="btn-primary" string="Get Details"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="national_id"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="age"/>
+                            <field name="birthday_date"/>
+                            <field name="country"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="gender"/>
+                            <field name="birthday_place"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="id_action" model="ir.actions.act_window">
+            <field name="name">ID Check</field>
+            <field name="res_model">id.check</field>
+    </record>
+
+    <menuitem id="id_check_item" name="Check ID" parent="id_show_menu" action="id_action"/>
+</odoo>

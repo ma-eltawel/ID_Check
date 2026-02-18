@@ -1,0 +1,4 @@
+<odoo>
+    <menuitem id="id_check_root_menu" name="ID Check"/>
+    <menuitem id="id_show_menu" name="All Check" parent="id_check_root_menu"/>
+</odoo>
